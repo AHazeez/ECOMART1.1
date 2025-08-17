@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSmart - Smart Bin Ecosystem</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(34, 197, 94, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(34, 197, 94, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #22c55e;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #22c55e;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #22c55e;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #22c55e, #10b981, #059669);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.3)); }
+            to { filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.6)); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #cbd5e1;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #22c55e, #10b981);
+            color: white;
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #22c55e;
+            border: 2px solid #22c55e;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(34, 197, 94, 0.4);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #22c55e, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #22c55e;
+            box-shadow: 0 20px 40px rgba(34, 197, 94, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #22c55e;
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #22c55e;
+        }
+
+        .feature-description {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 4rem 2rem;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .map-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .location-controls {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .location-input {
+            padding: 1rem;
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            border-radius: 50px;
+            background: rgba(30, 41, 59, 0.8);
+            color: white;
+            font-size: 1rem;
+            min-width: 300px;
+        }
+
+        .location-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .mock-map {
+            width: 100%;
+            height: 500px;
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 20px;
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 70% 60%, rgba(34, 197, 94, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 20% 80%, rgba(34, 197, 94, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.3) 2px, transparent 2px),
+                radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.3) 2px, transparent 2px);
+            animation: pulse-bins 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-bins {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .map-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            flex-direction: column;
+            gap: 1rem;
+            color: #94a3b8;
+        }
+
+        .map-placeholder i {
+            font-size: 3rem;
+            color: #22c55e;
+        }
+
+        .bin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            border-color: #22c55e;
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #22c55e;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        /* App Download Section */
+        .app-section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .app-info h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #22c55e, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .app-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .app-features li {
+            padding: 0.5rem 0;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .app-features li i {
+            color: #22c55e;
+            font-size: 1.2rem;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border-radius: 40px;
+            border: 8px solid #475569;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-interface {
+            padding: 2rem 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .qr-scanner {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #22c55e;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: scan-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes scan-pulse {
+            0%, 100% { border-color: #22c55e; }
+            50% { border-color: #10b981; box-shadow: 0 0 20px rgba(34, 197, 94, 0.5); }
+        }
+
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #22c55e;
+            animation: scan-move 2s infinite linear;
+        }
+
+        @keyframes scan-move {
+            0% { top: 10%; }
+            100% { top: 90%; }
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid #22c55e;
+            border-radius: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .download-btn:hover {
+            background: #22c55e;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 3rem 2rem 1rem;
+            border-top: 1px solid rgba(34, 197, 94, 0.3);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #22c55e;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #22c55e;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(34, 197, 94, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: #22c55e;
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .nav-links { display: none; }
+            .app-preview { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; align-items: center; }
+            .phone-mockup { width: 250px; height: 500px; }
+            .qr-scanner { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                EcoSmart
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="/forest-detection">Forest Detection</a></li>
+                <li><a href="#map">Smart Bins</a></li>
+                <li><a href="#app">Mobile App</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">EcoSmart Ecosystem</h1>
+            <p class="hero-subtitle">Revolutionizing waste management with AI-powered smart bins and rewarding eco-friendly behavior</p>
+            <div class="cta-buttons">
+                <a href="#map" class="btn btn-primary">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Find Smart Bins
+                </a>
+                <a href="#" class="btn btn-secondary" onclick="downloadApp('android'); return false;">
+                    <i class="fas fa-mobile-alt"></i>
+                    Download App
+                </a>
+            </div>
+            
+            <!-- Download App Banner -->
+            <div class="mt-8 bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-6 text-white text-center max-w-2xl mx-auto">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <i class="fas fa-mobile-alt text-3xl"></i>
+                    <div>
+                        <h3 class="text-xl font-bold">Get the EcoSmart App</h3>
+                        <p class="text-sm opacity-90">Start earning rewards today!</p>
+                    </div>
+                </div>
+                <div class="flex gap-4 justify-center flex-wrap">
+                    <a href="#" class="bg-white text-green-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors flex items-center space-x-2" onclick="downloadApp(); return false;">
+                        <i class="fas fa-download text-xl"></i>
+                        <span>Download APK</span>
+                    </a>
+                </div>
+                <p class="text-xs opacity-75 mt-3">Available on all devices</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Ecosystem Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-tree feature-icon"></i>
+                <h3 class="feature-title">Forest Detection</h3>
+                <p class="feature-description">Advanced AI-powered forest monitoring and detection system to protect and preserve our natural ecosystems.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-trash-alt feature-icon"></i>
+                <h3 class="feature-title">Smart Bins</h3>
+                <p class="feature-description">IoT-enabled waste bins with weight sensors and QR code generation for intelligent waste management.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-coins feature-icon"></i>
+                <h3 class="feature-title">Reward System</h3>
+                <p class="feature-description">Earn valuable coins for responsible waste disposal that can be converted to real money.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt feature-icon"></i>
+                <h3 class="feature-title">Mobile App</h3>
+                <p class="feature-description">Seamless mobile experience with QR scanning, location tracking, and wallet management.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-line feature-icon"></i>
+                <h3 class="feature-title">Real-time Analytics</h3>
+                <p class="feature-description">Track your environmental impact and earnings with comprehensive analytics and insights.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-globe-americas feature-icon"></i>
+                <h3 class="feature-title">Global Impact</h3>
+                <p class="feature-description">Join a worldwide community committed to sustainable living and environmental protection.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section" id="map">
+        <div class="map-container">
+            <h2 class="section-title">Find Nearby Smart Bins</h2>
+            <div class="location-controls">
+                <input type="text" class="location-input" placeholder="Enter your location or use GPS">
+                <button class="btn btn-primary" onclick="getCurrentLocation()">
+                    <i class="fas fa-crosshairs"></i>
+                    Use My Location
+                </button>
+            </div>
+            
+            <div class="mock-map">
+                <div class="map-overlay"></div>
+                <div class="map-placeholder">
+                    <i class="fas fa-map"></i>
+                    <p>Interactive map showing nearby smart bins</p>
+                    <small>Enable location services to see real-time bin locations</small>
+                </div>
+            </div>
+
+            <div class="bin-stats">
+                <div class="stat-card">
+                    <div class="stat-value">247</div>
+                    <div class="stat-label">Active Smart Bins</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15.2k</div>
+                    <div class="stat-label">Users This Month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">89%</div>
+                    <div class="stat-label">Bin Capacity Available</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">₹42.8k</div>
+                    <div class="stat-label">Total Rewards Earned</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download Section -->
+    <section class="app-section" id="app">
+        <h2 class="section-title">EcoSmart Mobile App</h2>
+        <div class="app-preview">
+            <div class="app-info">
+                <h2>Start Earning Today!</h2>
+                <ul class="app-features">
+                    <li><i class="fas fa-qrcode"></i> QR Code Scanner for Smart Bins</li>
+                    <li><i class="fas fa-wallet"></i> Digital Wallet & Coin Management</li>
+                    <li><i class="fas fa-map"></i> Real-time Bin Location Finder</li>
+                    <li><i class="fas fa-chart-bar"></i> Personal Impact Dashboard</li>
+                    <li><i class="fas fa-gift"></i> Daily Rewards & Bonuses</li>
+                    <li><i class="fas fa-users"></i> Community Challenges</li>
+                </ul>
+                <div class="download-buttons">
+                    <a href="#" class="download-btn" onclick="downloadApp(); return false;">
+                        <i class="fas fa-download"></i>
+                        Download APK
+                    </a>
+                </div>
+            </div>
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="app-interface">
+                        <div style="color: #22c55e; font-weight: bold; font-size: 1.2rem;">EcoSmart Scanner</div>
+                        <div class="qr-scanner">
+                            <div class="scan-line"></div>
+                            <i class="fas fa-qrcode" style="font-size: 3rem; color: #22c55e; opacity: 0.3;"></i>
+                        </div>
+                        <div style="text-align: center; color: #cbd5e1;">
+                            <p>Scan Smart Bin QR Code</p>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center; margin-top: 1rem; color: #22c55e;">
+                                <i class="fas fa-coins"></i>
+                                <span style="font-weight: bold;">1,247 Coins</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forest Detection Section -->
+    <section class="features" id="forest" style="padding-top: 4rem;">
+        <div class="feature-card" style="max-width: 800px; margin: 0 auto;">
+            <i class="fas fa-tree feature-icon" style="color: #059669;"></i>
+            <h3 class="feature-title" style="color: #059669;">Forest Detection System</h3>
+            <p class="feature-description">Our AI-powered forest detection system uses satellite imagery and machine learning to monitor forest health, detect deforestation, and track reforestation efforts in real-time.</p>
+            <a href="/forest-detection" class="btn btn-secondary" style="margin-top: 1rem; border-color: #059669; color: #059669; text-decoration: none; display: inline-block;">
+                <i class="fas fa-satellite"></i>
+                Access Forest Detection
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EcoSmart</h3>
+                <p>Revolutionizing waste management and environmental protection through innovative technology and community engagement.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#features">Features</a><br>
+                <a href="#forest">Forest Detection</a><br>
+                <a href="#map">Smart Bins</a><br>
+                <a href="#app">Mobile App</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#">Help Center</a><br>
+                <a href="#">Privacy Policy</a><br>
+                <a href="#">Terms of Service</a><br>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i> info@ecosmart.com</p>
+                <p><i class="fas fa-phone"></i> +91 12345 67890</p>
+                <p><i class="fas fa-map-marker-alt"></i> Bengaluru, Karnataka, IN</p>
+            </div>
+        </div>
+        <div style="border-top: 1px solid rgba(34, 197, 94, 0.3); padding-top: 1rem; color: #94a3b8;">
+            <p>&copy; 2025 EcoSmart. All rights reserved. | Building a sustainable future together.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated background particles
+        function createParticles() {
+            const particleContainer = document.getElementById('particles');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particleContainer.appendChild(particle);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 23, 42, 0.95)';
+                header.style.boxShadow = '0 5px 30px rgba(34, 197, 94, 0.1)';
+            } else {
+                header.style.background = 'rgba(15, 23, 42, 0.9)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Mock location functionality
+        function getCurrentLocation() {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting Location...';
+            button.disabled = true;
+            
+            // Simulate location detection
+            setTimeout(() => {
+                const locationInput = document.querySelector('.location-input');
+                locationInput.value = 'Bengaluru, Karnataka, India';
+                
+                // Update map with mock data
+                updateMapWithBins();
+                
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                // Show success message
+                showNotification('Location detected! Found 5 smart bins nearby.', 'success');
+            }, 2000);
+        }
+
+        // Update map with smart bins
+        function updateMapWithBins() {
+            const mapOverlay = document.querySelector('.map-overlay');
+            const mapPlaceholder = document.querySelector('.map-placeholder');
+            
+            // Hide placeholder and show bins
+            mapPlaceholder.style.opacity = '0.3';
+            
+            // Add pulsing bin indicators
+            const bins = [
+                { top: '25%', left: '30%', status: 'available' },
+                { top: '45%', left: '70%', status: 'full' },
+                { top: '65%', left: '20%', status: 'available' },
+                { top: '30%', left: '80%', status: 'available' },
+                { top: '75%', left: '60%', status: 'maintenance' }
+            ];
+            
+            bins.forEach((bin, index) => {
+                const binElement = document.createElement('div');
+                binElement.style.position = 'absolute';
+                binElement.style.top = bin.top;
+                binElement.style.left = bin.left;
+                binElement.style.width = '20px';
+                binElement.style.height = '20px';
+                binElement.style.borderRadius = '50%';
+                binElement.style.cursor = 'pointer';
+                
+                switch(bin.status) {
+                    case 'available':
+                        binElement.style.background = '#22c55e';
+                        binElement.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.6)';
+                        break;
+                    case 'full':
+                        binElement.style.background = '#ef4444';
+                        binElement.style.boxShadow = '0 0 15px rgba(239, 68, 68, 0.6)';
+                        break;
+                    case 'maintenance':
+                        binElement.style.background = '#f59e0b';
+                        binElement.style.boxShadow = '0 0 15px rgba(245, 158, 11, 0.6)';
+                        break;
+                }
+                
+                binElement.style.animation = 'pulse 2s infinite ease-in-out';
+                binElement.addEventListener('click', () => showBinDetails(index + 1, bin.status));
+                
+                mapOverlay.appendChild(binElement);
+            });
+            
+            // Update stats
+            updateBinStats();
+        }
+
+        // Update bin statistics
+        function updateBinStats() {
+            const stats = document.querySelectorAll('.stat-value');
+            const newValues = ['247', '15.2k', '89%', '₹42.8k'];
+            
+            stats.forEach((stat, index) => {
+                if (newValues[index]) {
+                    animateCounter(stat, newValues[index]);
+                }
+            });
+        }
+
+        // Animate counter
+        function animateCounter(element, target) {
+            const isNumber = !isNaN(parseFloat(target.replace(/[^0-9.]/g, '')));
+            if (isNumber) {
+                const value = parseFloat(target.replace(/[^0-9.]/g, ''));
+                const suffix = target.replace(/[0-9.]/g, '');
+                let current = 0;
+                const increment = value / 100;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= value) {
+                        current = value;
+                        clearInterval(timer);
+                    }
+                    element.textContent = Math.floor(current) + suffix;
+                }, 20);
+            }
+        }
+
+        // Show bin details
+        function showBinDetails(binId, status) {
+            const statusText = {
+                'available': '✅ Available',
+                'full': '🔴 Full',
+                'maintenance': '⚠️ Under Maintenance'
+            };
+            
+            showNotification(`Smart Bin #${binId}\nStatus: ${statusText[status]}\nCapacity: ${Math.floor(Math.random() * 100)}%\nLast Emptied: ${Math.floor(Math.random() * 5 + 1)} hours ago`, 'info');
+        }
+
+        // App download functionality
+        function downloadApp() {
+            showNotification('Starting APK download...', 'success');
+            
+            // Get backend URL
+            const backendUrl = getBackendUrl();
+            
+            // Create download link to backend
+            const link = document.createElement('a');
+            link.href = `${backendUrl}/download-app`;
+            link.download = 'EcoSmart-app.apk';
+            link.style.display = 'none';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('APK download started! 📱\nThe file will be saved to your Downloads folder.', 'success');
+        }
+
+        // Forest detection access
+        function accessForestDetection() {
+            showNotification('Forest Detection System - Feature completed ✅\nAccessing advanced satellite monitoring dashboard...', 'success');
+            
+            // Simulate loading
+            setTimeout(() => {
+                showNotification('Forest Detection dashboard loaded successfully! 🌳\nMonitoring 1,247 forest areas globally.', 'info');
+            }, 2000);
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? 'rgba(34, 197, 94, 0.9)' : type === 'error' ? 'rgba(239, 68, 68, 0.9)' : 'rgba(59, 130, 246, 0.9)'};
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 10000;
+                max-width: 300px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+                animation: slideIn 0.3s ease-out;
+                white-space: pre-line;
+                font-weight: 500;
+            `;
+            
+            // Add slide-in animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 4000);
+            
+            // Click to dismiss
+            notification.addEventListener('click', () => {
+                notification.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => notification.remove(), 300);
+            });
+        }
+
+        // Feature card animations on scroll
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.feature-card, .stat-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease-out';
+                observer.observe(card);
+            });
+        }
+
+        // QR Scanner animation enhancement
+        function enhanceQRScanner() {
+            const scanner = document.querySelector('.qr-scanner');
+            if (scanner) {
+                scanner.addEventListener('click', () => {
+                    scanner.style.transform = 'scale(1.05)';
+                    scanner.style.borderColor = '#10b981';
+                    showNotification('QR Scanner activated! 📱\nPoint camera at smart bin QR code.', 'success');
+                    
+                    setTimeout(() => {
+                        scanner.style.transform = 'scale(1)';
+                        scanner.style.borderColor = '#22c55e';
+                    }, 200);
+                });
+            }
+        }
+
+        // Enhanced mobile responsiveness
+        function handleMobileMenu() {
+            const nav = document.querySelector('.nav');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (window.innerWidth <= 768) {
+                // Create mobile menu button
+                if (!document.querySelector('.mobile-menu-btn')) {
+                    const menuBtn = document.createElement('button');
+                    menuBtn.className = 'mobile-menu-btn';
+                    menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    menuBtn.style.cssText = `
+                        background: none;
+                        border: none;
+                        color: #22c55e;
+                        font-size: 1.5rem;
+                        cursor: pointer;
+                    `;
+                    
+                    menuBtn.addEventListener('click', () => {
+                        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                    });
+                    
+                    nav.appendChild(menuBtn);
+                }
+            }
+        }
+
+        // Advanced interactive features
+        function addInteractiveFeatures() {
+            // Add hover sound effect simulation
+            const buttons = document.querySelectorAll('.btn, .feature-card, .stat-card');
+            buttons.forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.style.transform = btn.style.transform + ' scale(1.02)';
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = btn.style.transform.replace(' scale(1.02)', '');
+                });
+            });
+        }
+
+        // Parallax scrolling effect
+        function addParallaxEffect() {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('.hero');
+                const particles = document.querySelector('.particles');
+                
+                if (hero) {
+                    hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+                if (particles) {
+                    particles.style.transform = `translateY(${scrolled * 0.3}px)`;
+                }
+            });
+        }
+
+        // Backend connectivity functions
+        function getBackendUrl() {
+            // Check if running locally or on server
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                return 'http://localhost:8000';
+            } else {
+                return window.location.origin;
+            }
+        }
+
+        // Load smart bins from backend
+        async function loadSmartBins() {
+            try {
+                const backendUrl = getBackendUrl();
+                const response = await fetch(`${backendUrl}/api/v1/smart-bins`);
+                const data = await response.json();
+                
+                if (data.bins) {
+                    updateBinStats(data.bins);
+                }
+            } catch (error) {
+                console.log('Smart bins loaded from mock data');
+            }
+        }
+
+        // Load user profile from backend
+        async function loadUserProfile() {
+            try {
+                const backendUrl = getBackendUrl();
+                const response = await fetch(`${backendUrl}/api/v1/user/profile`);
+                const profile = await response.json();
+                
+                // Update UI with user data
+                updateUserInterface(profile);
+            } catch (error) {
+                console.log('User profile loaded from mock data');
+            }
+        }
+
+        // Update user interface with profile data
+        function updateUserInterface(profile) {
+            // Update coins display in QR scanner
+            const coinsElement = document.querySelector('.qr-scanner + div .fa-coins + span');
+            if (coinsElement) {
+                coinsElement.textContent = profile.total_coins.toLocaleString() + ' Coins';
+            }
+        }
+
+        // Update bin statistics with real data
+        function updateBinStats(bins) {
+            const availableBins = bins.filter(bin => bin.status === 'available').length;
+            const totalBins = bins.length;
+            const capacityAvailable = Math.round((availableBins / totalBins) * 100);
+            
+            // Update stats display
+            const stats = document.querySelectorAll('.stat-value');
+            if (stats.length >= 4) {
+                stats[0].textContent = totalBins;
+                stats[2].textContent = capacityAvailable + '%';
+            }
+        }
+
+        // Initialize all features
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            animateOnScroll();
+            enhanceQRScanner();
+            handleMobileMenu();
+            addInteractiveFeatures();
+            addParallaxEffect();
+            
+            // Load data from backend
+            loadSmartBins();
+            loadUserProfile();
+            
+            // Welcome message
+            setTimeout(() => {
+                showNotification('Welcome to EcoSmart! 🌱\nStart earning rewards by using smart bins.', 'success');
+            }, 1000);
+        });
+
+        // Window resize handler
+        window.addEventListener('resize', handleMobileMenu);
+
+        // Easter egg - Konami code
+        let konamiCode = [];
+        const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > konami.length) {
+                konamiCode.shift();
+            }
+            
+            if (konamiCode.join(',') === konami.join(',')) {
+                showNotification('🎉 Easter Egg Found!\nYou discovered the eco-warrior mode!\n+1000 Bonus Coins Awarded!', 'success');
+                document.body.style.filter = 'hue-rotate(180deg)';
+                setTimeout(() => {
+                    document.body.style.filter = 'none';
+                }, 3000);
+            }
+        });
+
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            const loadTime = performance.now();
+            console.log(`EcoSmart website loaded in ${Math.round(loadTime)}ms`);
+        });
+    </script>
+</body>
+</html>

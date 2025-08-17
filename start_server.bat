@@ -1,0 +1,9 @@
+@echo off
+echo Starting EcoSmart Ecosystem Backend Server...
+echo.
+echo Installing dependencies...
+pip install -r requirements.txt
+echo.
+echo Starting server...
+python server.py
+pause

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Navigation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .btn {
+            background: #22c55e;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #16a34a;
+        }
+        .btn-secondary {
+            background: #667eea;
+        }
+        .btn-secondary:hover {
+            background: #5a6fd8;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background: #e0f2fe;
+            border-left: 4px solid #0288d1;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Navigation</h1>
+        <p>This page tests the navigation between the main app and forest detection system.</p>
+        
+        <div class="test-section">
+            <h2>🌐 Main Application</h2>
+            <a href="/" class="btn">🏠 Go to Main App</a>
+            <p>This should take you to the main EcoSmart application.</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>🌳 Forest Detection System</h2>
+            <a href="/forest-detection" class="btn btn-secondary">🔥 Go to Forest Detection</a>
+            <p>This should take you to the forest fire detection dashboard.</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>📱 APK Download</h2>
+            <a href="/download-app" class="btn">📥 Download APK</a>
+            <p>This should start the APK download.</p>
+        </div>
+        
+        <div class="status" id="status">
+            <strong>Status:</strong> Ready to test navigation
+        </div>
+        
+        <div class="test-section">
+            <h3>✅ Expected Results:</h3>
+            <ul>
+                <li>Main App button should take you to the EcoSmart homepage</li>
+                <li>Forest Detection button should take you to the detection dashboard</li>
+                <li>APK Download should start file download</li>
+                <li>Navigation should work seamlessly between both systems</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔧 Backend Status:</h3>
+            <button class="btn" onclick="checkHealth()">🏥 Check Health</button>
+            <div id="health-status"></div>
+        </div>
+    </div>
+
+    <script>
+        function checkHealth() {
+            const healthStatus = document.getElementById('health-status');
+            healthStatus.innerHTML = 'Checking...';
+            
+            try {
+                fetch('http://localhost:8000/api/v1/health')
+                    .then(response => response.json())
+                    .then(data => {
+                        healthStatus.innerHTML = `
+                            <div style="background: #e8f5e8; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                <strong>✅ Backend Healthy!</strong><br>
+                                Status: ${data.status}<br>
+                                Version: ${data.version}<br>
+                                Timestamp: ${new Date(data.timestamp).toLocaleString()}
+                            </div>
+                        `;
+                    })
+                    .catch(error => {
+                        healthStatus.innerHTML = `
+                            <div style="background: #ffebee; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                <strong>❌ Backend Error!</strong><br>
+                                Error: ${error.message}
+                            </div>
+                        `;
+                    });
+            } catch (error) {
+                healthStatus.innerHTML = `
+                    <div style="background: #ffebee; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                        <strong>❌ Fetch Error!</strong><br>
+                        Error: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        // Auto-check health on page load
+        window.addEventListener('load', checkHealth);
+    </script>
+</body>
+</html>
